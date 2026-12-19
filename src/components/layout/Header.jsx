@@ -14,7 +14,7 @@ import { openPhotoView } from '@/lib/photoView.js'
 import ThemeToggle from '@/components/ui/ThemeToggle.jsx'
 import { sectionNumber } from '@/components/ui/Section.jsx'
 
-// Top bar: logo on the left (opens my photo), Résumé / ⌘K / theme / Index on the right.
+// Top bar: logo on the left (opens my photo), Projects / ⌘K / theme / Index on the right.
 // Index opens a full-screen menu (Radix dialog, so focus and Escape just work).
 function Header({ onOpenPalette }) {
   const modKey = useModKey() // ⌘ on Mac, Ctrl elsewhere
@@ -48,13 +48,16 @@ function Header({ onOpenPalette }) {
         </button>
 
         <div className="ml-auto flex items-center gap-3 text-sm sm:gap-6">
-          {/* hidden under 400px, the hero has a résumé button anyway */}
+          {/* the hero owns the résumé button, so the header points to my work. Hidden under 400px (Index has it) */}
           <a
-            href={asset(site.resume.href)}
-            download={site.resume.filename}
+            href="#projects"
+            onClick={(event) => {
+              event.preventDefault()
+              scrollToId('projects')
+            }}
             className="tap-area font-medium text-muted-foreground transition-colors hover:text-foreground max-[399px]:hidden"
           >
-            Résumé
+            Projects
           </a>
           <button
             type="button"

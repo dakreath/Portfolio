@@ -9,7 +9,7 @@ export const skills = {
         { name: 'Python', status: 'completed', coursework: true },
         { name: 'JavaScript', status: 'completed' },
         { name: 'TypeScript', status: 'learning' },
-        { name: 'Java', status: 'learning', coursework: true },
+        { name: 'Java', status: 'completed', coursework: true },
         { name: 'C', status: 'learning', coursework: true },
         { name: 'Bash', status: 'learning', coursework: true }, // TODO: double-check this status
       ],

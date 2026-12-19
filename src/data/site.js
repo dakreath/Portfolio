@@ -1,20 +1,20 @@
 // My details, links and the section list. Header, menus, footer and SEO all read from here.
 
 export const site = {
-  name: 'Dak Mun', // what I go by
-  legalName: 'Dak Ngueny', // search engines only, so this name still finds me
+  name: 'Dak Reath', // what I go by, same as my CV and LinkedIn
+  legalName: 'Dak Ngueny Reath', // full name, search engines only, so it still finds me
   role: 'Software Engineering Student & Full-Stack Developer',
   url: 'https://dakreath.github.io/Portfolio/',
   email: 'daknguenyreath@gmail.com',
   description:
-    'Dak Mun is a second-year Software Engineering student at McGill University building full-stack apps with React + TypeScript and learning FastAPI. Projects, journey, skills, and contact.',
+    'Dak Reath is a second-year Software Engineering student at McGill University building full-stack apps with React + TypeScript and learning FastAPI. Projects, journey, skills, and contact.',
   shortDescription:
     'Second-year Software Engineering student at McGill. React + TypeScript, FastAPI — always learning, always shipping.',
   school: 'McGill University',
 
   // files in /public
-  photo: { src: 'photo.webp', srcSmall: 'photo-400.webp', alt: 'Portrait of Dak Mun' },
-  resume: { href: 'Resume/Resume.pdf', filename: 'Dak-Ngueny-Resume.pdf' },
+  photo: { src: 'photo.webp', srcSmall: 'photo-400.webp', alt: 'Portrait of Dak Reath' },
+  resume: { href: 'Resume/Resume.pdf', filename: 'Dak-Reath-Resume.pdf' },
   shareImage: 'og-image.jpg',
 
   // the "Why 4-Colorable?" part of my README
@@ -39,7 +39,7 @@ export const socials = [
 // sections in page order. Drives the menus and the "01 · about" numbers.
 export const sections = [
   { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' }, // "View my work" jumps here
+  { id: 'projects', label: 'Projects' }, // the header's Projects link jumps here
   { id: 'journey', label: 'Milestones' },
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact', numbered: false },

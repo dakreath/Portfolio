@@ -11,7 +11,8 @@ import TextLink from '@/components/ui/TextLink.jsx'
 import PhotoArrows from '@/components/ui/PhotoArrows.jsx'
 import HeroIntroText from './HeroIntroText.jsx'
 
-// Top of the page: status + photo, the intro (HeroIntroText.jsx), buttons, then a facts card.
+// Top of the page: status + photo, the intro (HeroIntroText.jsx), buttons.
+// (the old facts card is gone: the sentence now names my stack, and Skills has the rest)
 
 // the two profiles recruiters actually check
 const quickProfiles = socials.filter((social) => ['linkedin', 'github'].includes(social.id))
@@ -52,14 +53,14 @@ function Hero() {
               <img
                 src={asset(site.photo.srcSmall)}
                 srcSet={`${asset(site.photo.srcSmall)} 400w, ${asset(site.photo.src)} 800w`}
-                sizes="(max-width: 768px) 96px, 160px"
+                sizes="(max-width: 767px) 96px, (max-width: 1023px) 160px, 208px"
                 width="400"
                 height="400"
                 alt={site.photo.alt}
                 fetchpriority="high"
                 decoding="async"
                 data-tilt
-                className="size-24 rounded-full object-cover md:size-40"
+                className="size-24 rounded-full object-cover md:size-40 lg:size-52"
               />
             </span>
           </button>
@@ -71,7 +72,7 @@ function Hero() {
         {/* arrow from my name to my photo */}
         <PhotoArrows boxRef={sectionRef} nameRef={nameRef} photoRef={photoRef} />
 
-        {/* résumé, work, email and profiles up front. External links open in a new tab. */}
+        {/* résumé, email and profiles up front. External links open in a new tab. */}
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 duration-700 animate-in fade-in slide-in-from-bottom-4 fill-mode-both delay-1000">
           <Button size="lg" asChild>
             <a href={asset(site.resume.href)} download={site.resume.filename}>
@@ -100,19 +101,6 @@ function Hero() {
             ))}
           </ul>
         </div>
-
-        {/* quick facts */}
-        <dl
-          data-reveal
-          className="mt-16 grid grid-cols-2 gap-x-8 gap-y-8 glass rounded-lg bg-foreground/[0.05] p-8 text-foreground md:mt-24 md:p-10"
-        >
-          {hero.facts.map((fact) => (
-            <div key={fact.label}>
-              <dt className="eyebrow text-highlight">{fact.label}</dt>
-              <dd className="mt-2">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
     </Layer>
   )

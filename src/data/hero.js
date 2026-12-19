@@ -8,19 +8,12 @@ export const hero = {
   intro: [
     { text: "Hi, I'm Dak.", fourColors: true },
     {
-      text: 'A software engineering student who enjoys exploring unique ideas, solving problems, and turning concepts into reality.',
+      text: 'A software engineering student building full-stack web apps and campus tools with React, TypeScript and Python, and proficient in Java.',
       fourColors: true,
     },
   ],
-  // links next to the résumé button
+  // links next to the résumé button (the header has Projects, so no "View my work" here)
   actions: [
-    { label: 'View my work', href: '#projects' },
     { label: 'Email me', href: `mailto:${site.email}` },
-  ],
-  // facts card
-  facts: [
-    // school + internships are already up top, no need to repeat them
-    { label: 'Building with', value: 'React' },
-    { label: 'Learning', value: 'TypeScript, FastAPI' },
   ],
 }
