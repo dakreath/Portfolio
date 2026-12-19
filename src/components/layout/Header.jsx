@@ -144,10 +144,11 @@ function IndexMenu({ onNavigate }) {
               <p className="eyebrow">Résumé</p>
               <a
                 href={asset(site.resume.href)}
-                download={site.resume.filename}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`mt-3 block text-lead hover:underline ${DIMMED} ${menuColor(2)}`}
               >
-                Download PDF
+                View PDF
               </a>
             </div>
             <div className="animate-bounce-in" style={bounceDelay(sections.length + 3)}>

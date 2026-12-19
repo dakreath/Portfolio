@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Download } from 'lucide-react'
+import { FileText } from 'lucide-react'
 import { hero, site, socials } from '@/data'
 import { asset } from '@/lib/asset.js'
 import { FOUR_COLOR_RING } from '@/lib/fourColors.js'
@@ -75,8 +75,9 @@ function Hero() {
         {/* résumé, email and profiles up front. External links open in a new tab. */}
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 duration-700 animate-in fade-in slide-in-from-bottom-4 fill-mode-both delay-1000">
           <Button size="lg" asChild>
-            <a href={asset(site.resume.href)} download={site.resume.filename}>
-              <Download /> Download résumé
+            {/* opens the PDF in a new tab, people can still save it from there */}
+            <a href={asset(site.resume.href)} target="_blank" rel="noopener noreferrer">
+              <FileText /> View résumé
             </a>
           </Button>
           {hero.actions.map((action) => (

@@ -14,7 +14,7 @@ export const site = {
 
   // files in /public
   photo: { src: 'photo.webp', srcSmall: 'photo-400.webp', alt: 'Portrait of Dak Reath' },
-  resume: { href: 'Resume/Resume.pdf', filename: 'Dak-Reath-Resume.pdf' },
+  resume: { href: 'Resume/Dak-Reath-Resume.pdf' }, // opens in a new tab
   shareImage: 'og-image.jpg',
 
   // the "Why 4-Colorable?" part of my README

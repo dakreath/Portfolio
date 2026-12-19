@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ArrowRight, CircleCheck, Clipboard, Download, House, Send } from 'lucide-react'
+import { ArrowRight, CircleCheck, Clipboard, FileText, House, Send } from 'lucide-react'
 import { sections, site, socials } from '@/data'
 import { useClipboard } from '@/hooks/useClipboard.js'
 import { asset } from '@/lib/asset.js'
@@ -16,11 +16,9 @@ import {
 
 // ⌘K / Ctrl K menu to jump anywhere (shadcn Command). Fills itself from data/site.js.
 
-function downloadResume() {
-  const link = document.createElement('a')
-  link.href = asset(site.resume.href)
-  link.download = site.resume.filename
-  link.click()
+// opens my résumé in a new tab
+function viewResume() {
+  window.open(asset(site.resume.href), '_blank', 'noopener')
 }
 
 function CommandPalette({ open, setOpen }) {
@@ -69,8 +67,8 @@ function CommandPalette({ open, setOpen }) {
             <CommandItem onSelect={() => run(() => (window.location.href = `mailto:${site.email}`))}>
               <Send /> Send an email
             </CommandItem>
-            <CommandItem onSelect={() => run(downloadResume)}>
-              <Download /> Download résumé
+            <CommandItem onSelect={() => run(viewResume)}>
+              <FileText /> View résumé
             </CommandItem>
           </CommandGroup>
 
