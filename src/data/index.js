@@ -1,0 +1,8 @@
+// everything in one import: import { site, projects } from '@/data'
+export * from './site.js'
+export * from './hero.js'
+export * from './about.js'
+export * from './journey.js'
+export * from './projects.js'
+export * from './skills.js'
+export * from './statuses.js'

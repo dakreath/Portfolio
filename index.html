@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- {{placeholders}} get filled from src/data/site.js at build time -->
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta name="author" content="{{name}}" />
+    <meta name="theme-color" content="#0f0e17" />
+
+    <!-- runs before first paint so nothing flashes: intro, theme, welcome screen -->
+    <script>
+      // hero intro starts faint. If JS never kicks in, show the text anyway after 8s.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]motion=on/.test(location.search)) {
+        document.documentElement.classList.add('hero-intro-pending')
+        setTimeout(function () {
+          if (!window.heroIntroStarted) document.documentElement.classList.remove('hero-intro-pending')
+        }, 8000)
+      }
+      // ?motion=on: preview CSS animations even with "reduce motion" on
+      if (/[?&]motion=on/.test(location.search)) document.documentElement.classList.add('force-motion')
+      try {
+        var theme = localStorage.getItem('theme')
+        if (!theme) theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        if (theme === 'light') {
+          document.documentElement.classList.add('light')
+          document.querySelector('meta[name="theme-color"]').content = '#fffffe'
+        }
+        if (!sessionStorage.getItem('welcomeSeen')) document.documentElement.classList.add('welcome')
+      } catch (error) {
+        // private mode blocks storage: stay dark, skip the welcome screen
+      }
+    </script>
+    <link rel="canonical" href="{{url}}" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+
+    <!-- link previews (LinkedIn, iMessage, Slack...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="{{name}}" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{shortDescription}}" />
+    <meta property="og:url" content="{{url}}" />
+    <meta property="og:image" content="{{image}}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{title}}" />
+    <meta name="twitter:description" content="{{shortDescription}}" />
+    <meta name="twitter:image" content="{{image}}" />
+
+    <!-- tells search engines who this is about -->
+    <script type="application/ld+json">
+      {{jsonLd}}
+    </script>
+
+    <link
+      rel="preload"
+      as="image"
+      href="./photo.webp"
+      imagesrcset="./photo-400.webp 400w, ./photo.webp 800w"
+      imagesizes="(max-width: 768px) 96px, 160px"
+      fetchpriority="high"
+    />
+  </head>
+  <body>
+    <noscript>
+      <p style="color: #fffffe; background: #0f0e17; font-family: system-ui; padding: 24px">
+        This site needs JavaScript. Reach {{name}} at {{email}}.
+      </p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
