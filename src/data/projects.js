@@ -18,15 +18,6 @@ export const projects = {
       // TODO: screenshot + links when it's live
     },
     {
-      slug: 'gively',
-      category: 'App · McGill',
-      title: 'Gively',
-      description: 'Real-time, peer-powered academic help for McGill students, beyond campus hours.',
-      stack: ['React', 'TypeScript', 'Python', 'FastAPI'],
-      status: 'in-progress',
-      // TODO: links (shows "Links coming soon" until then)
-    },
-    {
       slug: 'portfolio',
       category: 'Web architecture · SEO',
       title: 'My Portfolio Website',
@@ -40,6 +31,23 @@ export const projects = {
       links: {
         code: 'https://github.com/dakreath/Portfolio',
         demo: 'https://dakreath.github.io/Portfolio/',
+      },
+    },
+    {
+      slug: 'afterly', // was Gively, renamed Dec 2026
+      category: 'App · McGill',
+      title: 'Afterly',
+      description:
+        'Real-time, peer-powered academic help for McGill students, beyond campus hours. Still building: the demo runs on mock data for now.',
+      stack: ['React', 'TypeScript', 'Python', 'FastAPI'],
+      status: 'in-progress',
+      image: {
+        src: 'projects/afterly.webp',
+        alt: 'Afterly requests page: a list of open course questions with an Ask for help button',
+      },
+      links: {
+        code: 'https://github.com/dakreath/Afterly',
+        demo: 'https://afterly-three.vercel.app',
       },
     },
     {

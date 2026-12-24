@@ -9,9 +9,10 @@ import TextLink from '@/components/ui/TextLink.jsx'
 // Numbered project list (data in data/projects.js).
 // Projects with a screenshot get a wide card, the rest go two per row.
 
-// finished work first, then in progress, then upcoming (keeps my order inside each group)
+// screenshot cards first (in my order from projects.js), then finished, in progress, upcoming
 function rank(project) {
-  if (project.status === 'completed') return project.image ? 0 : 1
+  if (project.image) return 0
+  if (project.status === 'completed') return 1
   return project.status === 'in-progress' ? 2 : 3
 }
 const sortedProjects = [...projects.items]
